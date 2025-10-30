@@ -1,0 +1,27 @@
+apiVersion: automation.cloudbees.io/v1alpha1
+kind: workflow
+name: My automation
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    steps:
+      - name: action test public
+        uses: https://gitlab.saas-preprod.beescloud.com/saassre/subhradeep_test_only_tickets_project_public/.cloudbees/actions/custom-action@main
+        with:
+          arg-1: |
+            I am public
+
+      - name: just a step, no action
+        uses: docker://alpine:3.17
+        shell: sh
+        run: |
+              echo "Just a simple step"
+
+      - name: action test private
+        uses: https://gitlab.saas-preprod.beescloud.com/saassre/subhradeep_test_only_tickets_project_private/.cloudbees/actions/custom-action@main
+        with:
+          arg-1: |
+            I am private
